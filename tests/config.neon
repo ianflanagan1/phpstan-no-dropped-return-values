@@ -1,0 +1,6 @@
+includes:
+    - ../rules.neon
+
+parameters:
+    # (void) and |> are PHP 8.5's, and the tests run on earlier versions too
+    phpVersion: 80500

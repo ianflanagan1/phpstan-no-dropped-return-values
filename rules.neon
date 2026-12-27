@@ -1,0 +1,28 @@
+parameters:
+    noDroppedReturnValues:
+        # The namespaces of your own installed packages, whose functions are held to the rule as
+        # the project's are, though they are in vendor/
+        ownNamespaces: []
+        # The classes that say whether a call succeeded: a value that is or holds one may not be
+        # dropped, whoever declares the function that returned it
+        resultTypes: []
+
+parametersSchema:
+    noDroppedReturnValues: structure([
+        ownNamespaces: listOf(string())
+        resultTypes: listOf(string())
+    ])
+
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoDroppedReturnValues\DroppedCallVisitor
+        tags:
+            - phpstan.parser.richParserNodeVisitor
+    -
+        class: IanFlanagan\PhpstanRules\NoDroppedReturnValues\NoDroppedReturnValuesRule
+        arguments:
+            ownNamespaces: %noDroppedReturnValues.ownNamespaces%
+            resultTypes: %noDroppedReturnValues.resultTypes%
+            projectDirectory: %currentWorkingDirectory%
+        tags:
+            - phpstan.rules.rule
