@@ -115,7 +115,8 @@ final class DroppedCallVisitor extends NodeVisitorAbstract
             $variables->readShared($shared);
         }
 
-        new NodeTraverser($variables)->traverse($function->getStmts() ?? []);
+        $traverser = new NodeTraverser($variables);
+        $traverser->traverse($function->getStmts() ?? []);
 
         foreach ($variables->unreadAssignments() as [$assignment, $names]) {
             $assignment->setAttribute(self::NEVER_READ, '`$' . implode('` and `$', $names) . '`');
